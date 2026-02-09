@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Category Predictor</title>
+
+<style>
+/* Background */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card Container */
+.container {
+    background: #ffffff;
+    padding: 40px;
+    width: 450px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Input Fields */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    outline: none;
+    box-shadow: 0 0 5px rgba(102,126,234,0.5);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    color: white;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+/* Result Box */
+.result {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f3f4f6;
+    border-radius: 12px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📦 Product Category Predictor</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input type="number" step="any" name="quantity" placeholder="Enter Quantity" required>
+
+    <input type="number" step="any" name="unit_price" placeholder="Enter Unit Price" required>
+
+    <input type="number" step="any" name="revenue" placeholder="Enter Revenue" required>
+
+    <input type="number" step="any" name="profit" placeholder="Enter Profit" required>
+
+    <input type="number" step="any" name="order_month" placeholder="Enter Order Month (1–12)" required>
+
+    <input type="number" step="any" name="cost_price" placeholder="Enter Cost Price" required>
+
+    <button type="submit">Predict Category</button>
+
+</form>
+
+{% if prediction %}
+<div class="result">
+    Predicted Category: {{ prediction }}
+</div>
+{% endif %}
+
+</div>
+
+</body>
+</html>
